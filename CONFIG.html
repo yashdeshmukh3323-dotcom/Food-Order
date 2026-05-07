@@ -1,0 +1,269 @@
+<!-- 
+    FoodieHub - Configuration Template
+    This file contains all configurable settings for the application
+    Modify these values according to your needs
+-->
+
+<!-- Database Configuration -->
+<!-- File: includes/db.php -->
+<!-- Update these values in db.php if needed: -->
+<!--
+define('DB_HOST', 'localhost');      // Database server
+define('DB_USER', 'root');           // Database username
+define('DB_PASS', '');               // Database password (default empty)
+define('DB_NAME', 'food_order');     // Database name
+-->
+
+<!-- Application Settings -->
+<!-- App Name (used throughout the application) -->
+<!-- Current: FoodieHub -->
+<!-- Location: index.php, login.php, register.php, etc. -->
+<!-- To change: Find and replace "FoodieHub" with your app name -->
+
+<!-- Color Scheme (CSS Variables) -->
+<!-- File: assets/css/style.css -->
+<!-- Available customizations: -->
+<!--
+:root {
+    --primary-color: #ff6b6b;        /* Main button and accent color */
+    --secondary-color: #4ecdc4;      /* Secondary accent color */
+    --accent-color: #45b7d1;         /* Additional accent color */
+    --dark-color: #2c3e50;           /* Dark background color */
+    --light-color: #ecf0f1;          /* Light text color */
+    
+    /* Update these to match your brand colors */
+}
+-->
+
+<!-- Admin Credentials -->
+<!-- Default Admin Email: admin@foodapp.com -->
+<!-- Default Admin Password: admin123 -->
+<!-- ⚠️  IMPORTANT: Change these immediately after installation! -->
+
+<!-- Email Configuration (for contact forms) -->
+<!-- File: api/contact.php -->
+<!-- To enable email sending, configure SMTP: -->
+<!--
+SMTP Host: smtp.gmail.com (or your email provider)
+SMTP Port: 587 (or 465 for SSL)
+Username: your-email@gmail.com
+Password: your-app-password
+From Email: noreply@foodiehub.com
+-->
+
+<!-- Payment Gateway (Optional) -->
+<!-- To integrate payment gateway, update: -->
+<!-- File: admin/settings.php -->
+<!-- - Stripe API Key
+<!-- - PayPal settings
+<!-- - Razorpay settings
+<!-- Note: Payment UI is ready, integrate backend as needed -->
+
+<!-- Timezone Configuration -->
+<!-- Default: Asia/Kolkata (IST) -->
+<!-- Update in admin/settings.php or PHP configuration -->
+<!-- PHP: date_default_timezone_set('Asia/Kolkata'); -->
+
+<!-- Currency Configuration -->
+<!-- Default: Indian Rupee (₹) -->
+<!-- To change currency, update in:
+  - assets/js/app.js (search for ₹ symbol)
+  - CSS (search for ₹ in variables)
+  - Database queries if needed
+-->
+
+<!-- Email Configuration for Contact Form -->
+<!-- Default: Email logging (no actual sending) -->
+<!-- To send real emails, configure SMTP in admin/settings.php -->
+<!-- Or use email service like SendGrid, Mailgun, etc. -->
+
+<!-- Image Upload Configuration -->
+<!-- Default max file size: 2MB (in php.ini) -->
+<!-- To increase: Upload images via admin/menu.php -->
+<!-- File path: assets/images/ -->
+
+<!-- Session Configuration -->
+<!-- Session timeout: Default (24 minutes) -->
+<!-- To change: Edit includes/functions.php -->
+<!-- session_set_cookie_params(['lifetime' => 86400]); // 24 hours -->
+
+<!-- Database Backup -->
+<!-- Manual backup command: -->
+<!-- mysqldump -u root food_order > backup.sql -->
+<!-- Restore: mysql -u root food_order < backup.sql -->
+
+<!-- File Permissions (Linux/Mac) -->
+<!-- Folders: chmod 755 food-order/ -->
+<!-- Files: chmod 644 *.php -->
+<!-- Images folder: chmod 777 assets/images/ -->
+
+<!-- Common Customizations -->
+
+<!-- 1. Change App Brand Colors -->
+<!-- Edit: assets/css/style.css (line 1-50) -->
+<!-- Update --primary-color and --secondary-color -->
+
+<!-- 2. Add/Remove Food Categories -->
+<!-- Via Admin Panel: Admin → Menu -->
+<!-- Or SQL: INSERT INTO categories (name) VALUES ('Category Name'); -->
+
+<!-- 3. Change Delivery Settings -->
+<!-- Edit: admin/settings.php -->
+<!-- - Minimum order amount
+<!-- - Delivery fee
+<!-- - Estimated delivery time -->
+
+<!-- 4. Enable/Disable Payment Methods -->
+<!-- Edit: admin/settings.php -->
+<!-- - Uncheck methods to disable -->
+<!-- - Configure API keys if needed -->
+
+<!-- 5. Change Default Theme -->
+<!-- Edit: assets/js/app.js (line 50) -->
+<!-- Change 'light' to 'dark' for dark mode by default -->
+
+<!-- API Endpoints Available -->
+<!-- GET /api/categories.php - Get all food categories -->
+<!-- GET /api/menu.php?category=1&search=pizza - Get food items -->
+<!-- POST /api/place_order.php - Create new order -->
+<!-- POST /api/contact.php - Submit contact form -->
+
+<!-- Security Settings -->
+<!-- ✅ SQL Injection Prevention: Using prepared statements -->
+<!-- ✅ XSS Prevention: Output escaping with htmlspecialchars() -->
+<!-- ✅ Password Hashing: Using password_hash() -->
+<!-- ✅ Session Management: Secure session-based authentication -->
+<!-- ⚠️  TODO: Add CSRF token protection -->
+<!-- ⚠️  TODO: Implement rate limiting -->
+<!-- ⚠️  TODO: Set up HTTPS/SSL -->
+
+<!-- Folder Structure Permissions (Linux/Mac) -->
+<!--
+chmod 755 food-order/              (Main folder)
+chmod 755 food-order/admin/        (Admin pages)
+chmod 755 food-order/user/         (User pages)
+chmod 755 food-order/api/          (API endpoints)
+chmod 755 food-order/includes/     (Backend code)
+chmod 755 food-order/assets/       (Frontend files)
+chmod 777 food-order/assets/images/ (Writable for uploads)
+chmod 644 food-order/*.php         (Individual files)
+-->
+
+<!-- Production Deployment Checklist -->
+<!-- 
+□ Change admin password
+□ Update database credentials
+□ Enable HTTPS/SSL
+□ Configure email system (SMTP)
+□ Integrate payment gateway
+□ Set proper file permissions
+□ Set up database backups
+□ Enable error logging
+□ Disable debug mode
+□ Set up monitoring/alerts
+□ Configure firewall rules
+□ Update privacy policy
+□ Set up security headers
+□ Enable rate limiting
+□ Implement CSRF protection
+□ Test on staging environment
+□ Document deployment process
+□ Set up rollback procedure
+-->
+
+<!-- Support & Documentation -->
+<!-- 
+- Full documentation: README.md
+- Setup guide: SETUP.md
+- Database schema: README.md (Tech Stack section)
+- API documentation: Check api/ folder comments
+- Code comments: Check each PHP file
+-->
+
+<!-- Version Information -->
+<!-- Version: 2.0 Professional Edition -->
+<!-- Last Updated: 2024 -->
+<!-- PHP Version Required: 7.4+ -->
+<!-- MySQL Version Required: 5.7+ -->
+<!-- Database Name: food_order -->
+
+<!-- Key Files to Modify -->
+<!--
+1. includes/db.php - Database credentials
+2. assets/css/style.css - Colors and styling
+3. admin/settings.php - App configuration
+4. index.php - App name and branding
+5. setup.sql - Initial database data
+-->
+
+<!-- Common Issues & Solutions -->
+<!--
+Issue: Database Connection Failed
+Solution: Check MySQL is running, verify credentials in includes/db.php
+
+Issue: Page Not Found (404)
+Solution: Check project is in C:\xampp\htdocs\food-order, not C:\xampp\food-order
+
+Issue: CSS/JS Not Loading
+Solution: Clear browser cache (Ctrl+F5), check file paths
+
+Issue: Login Not Working
+Solution: Check admin credentials, verify password in database
+
+Issue: Image Upload Failing
+Solution: Create assets/images folder, chmod 777, check file size limit
+
+Issue: Email Not Sending
+Solution: Configure SMTP in admin/settings.php, check php.ini mail settings
+-->
+
+<!-- Performance Optimization Tips -->
+<!--
+1. Enable browser caching
+2. Optimize images (compress, WebP format)
+3. Minimize CSS/JS files
+4. Use CDN for assets
+5. Enable database query caching
+6. Set up database indexes properly
+7. Use opcode cache (OPcache)
+8. Implement server-side caching
+9. Use lazy loading for images
+10. Monitor slow queries
+-->
+
+<!-- Regular Maintenance -->
+<!--
+Daily:
+- Monitor server uptime
+- Check for errors in logs
+- Review new orders
+
+Weekly:
+- Backup database
+- Check disk space
+- Review user reports
+
+Monthly:
+- Update software
+- Review security logs
+- Performance analysis
+- Clean up old logs
+
+Quarterly:
+- Security audit
+- Code review
+- Update dependencies
+- Performance optimization
+-->
+
+<!-- Contact Support -->
+<!-- 
+For issues or questions:
+1. Check README.md and SETUP.md
+2. Review code comments
+3. Check browser console (F12)
+4. Review error logs
+5. Test in development environment
+-->
+
+<!-- Happy Coding! 🚀 -->
